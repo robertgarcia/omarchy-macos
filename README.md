@@ -29,7 +29,7 @@ Layers 1, 2, 4, 5 and 6 follow the theme: switching to another Omarchy theme tur
 
 ## Requirements
 
-- Omarchy 4.x with its Lua Hyprland config. Tested on Omarchy 4.5.0 with Hyprland 0.56.2.
+- Omarchy 4.x with its Lua Hyprland config. Tested on Omarchy 4.6.0 with Hyprland 0.57.2 (and earlier on 4.5.0 with 0.56.2).
 - `yay` for the AUR packages in layer 4 (Omarchy ships it).
 - For layer 6, the `omarchy-hyprland-titlebars` package, which is part of Omarchy's base install.
 
@@ -92,7 +92,7 @@ ln -s "$PWD/hooks/theme-set-macos.sh" ~/.config/omarchy/hooks/theme-set.d/macos.
 omarchy theme set macos
 ```
 
-- The `WhiteSur-dark` icons come from the theme's `icons.theme`.
+- The hook also sets the `WhiteSur-dark` icons. Omarchy 4.6 sets Adwaita icons for every theme and no longer reads a theme's `icons.theme`, which stays for older versions.
 - The hook `hooks/theme-set-macos.sh` runs on every theme change. With `macos` it sets the `WhiteSur-Dark` GTK theme, the `macOS` cursor and the `Inter 11` UI font. With any other theme it removes only what it set.
 - libadwaita (GTK4) apps such as Files ignore the GTK theme. The hook therefore unpacks WhiteSur's CSS into `~/.config/gtk-4.0/whitesur/` and writes a marked `gtk.css` that imports it.
   - It never overwrites a `gtk.css` of your own.
@@ -112,6 +112,7 @@ omarchy theme set macos
 - **First button:** opens Omarchy's app grid, the Launchpad equivalent.
 - **Pinned apps:** seeded from `dock/pinned` on first run. Edit that file before the first run to match your apps; after that, pin and unpin with a right click.
 - **Startup:** the dock starts at login only while the theme is `macos`. The hook starts or stops it when you switch themes.
+- **Omarchy's own dock:** Omarchy 4.6 added a dock of its own, which would show up over this one. The hook turns it off while the theme is `macos` and gives it back its previous visibility when you switch themes.
 - **Monitors:** the dock opens on the external monitor when one is connected, otherwise on the laptop panel. A monitor plugged in later gets the dock after the dock restarts.
 
 ## Layer 6: traffic lights
@@ -120,6 +121,7 @@ Nothing to install. It lives inside the theme, so `omarchy theme set macos` turn
 
 - **Plugin:** the `hyprbars` build that Omarchy already ships for its floating workspaces (package `omarchy-hyprland-titlebars`). Omarchy rebuilds it for every Hyprland release, so there is nothing to recompile after updates.
 - **Where:** on every window, tiled ones included. Hyprland unloads it when you switch themes.
+- **Omarchy 4.6:** Omarchy now configures the same plugin for its floating windows, after the theme. The theme applies its own settings after Omarchy's and drops Omarchy's buttons, but keeps its rules that leave out apps drawing their own frame, such as Chrome.
 - **Title bar:** 28 px, with the title centered in Inter.
 - **Buttons:** close, minimize and zoom on the left. The symbols appear on hover, and unfocused windows show grey buttons.
 - **Double click on the bar:** zooms the window, like the green button.
