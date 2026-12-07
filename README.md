@@ -111,6 +111,7 @@ omarchy theme set macos
 - **Look:** translucent with blur and WhiteSur icons. A dot marks each running app.
 - **First button:** opens Omarchy's app grid, the Launchpad equivalent.
 - **Pinned apps:** seeded from `dock/pinned` on first run. Edit that file before the first run to match your apps; after that, pin and unpin with a right click.
+- **Finder:** the first pinned app is the file manager: Folio on Omarchy 4.6, Nautilus on 4.5. The dock pins whichever is installed, so the button keeps working after the update removes Nautilus. While the theme is `macos`, the hook gives Folio the Finder icon with a marked copy of its entry in `~/.local/share/applications/folio.desktop`, removed when you switch themes.
 - **Startup:** the dock starts at login only while the theme is `macos`. The hook starts or stops it when you switch themes.
 - **Omarchy's own dock:** Omarchy 4.6 added a dock of its own, which would show up over this one. The hook turns it off while the theme is `macos` and gives it back its previous visibility when you switch themes.
 - **Monitors:** the dock opens on the external monitor when one is connected, otherwise on the laptop panel. A monitor plugged in later gets the dock after the dock restarts.

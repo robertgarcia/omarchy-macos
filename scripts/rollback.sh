@@ -64,6 +64,13 @@ dconf reset -f /org/gnome/desktop/wm/preferences/
 # Backups older than Capa 6 did not save these; everything there was at its default.
 [[ -f $src/dconf-wm.ini ]] && dconf load /org/gnome/desktop/wm/preferences/ <"$src/dconf-wm.ini"
 
+# The hook's Finder entry for Folio lives outside the managed paths, and the
+# restored hooks no longer remove it when the theme changes below.
+finder="${XDG_DATA_HOME:-$HOME/.local/share}/applications/folio.desktop"
+if [[ -f $finder && $(head -1 "$finder") == "# omarchy-macos: generated, removed when leaving the macos theme" ]]; then
+  rm -f "$finder"
+fi
+
 # 4. Omarchy font and theme (these rewrite terminal configs, bar, etc.).
 omarchy font set "$(<"$src/font.txt")" || echo "Aviso: repite 'omarchy font set \"$(<"$src/font.txt")\"' tras iniciar sesión" >&2
 omarchy theme set "$(<"$src/theme.txt")" || echo "Aviso: repite 'omarchy theme set \"$(<"$src/theme.txt")\"' tras iniciar sesión" >&2
