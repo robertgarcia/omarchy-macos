@@ -7,7 +7,7 @@
 
 A dark macOS look for [Omarchy](https://omarchy.org/) 4.x on Hyprland. It is applied in layers, and every layer can be undone.
 
-![Two windows with traffic-light buttons, the top bar and the dock](docs/capturas/ventanas.webp)
+![A terminal and Folio with traffic-light buttons, the top bar and the dock](docs/capturas/ventanas.webp)
 
 | Desktop | Traffic lights | Dock |
 |---|---|---|
