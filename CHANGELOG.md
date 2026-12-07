@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- **Layer 5:** the Finder button in the dock opens the file manager again. Omarchy 4.6 replaced Nautilus with Folio and the update uninstalls Nautilus, so the dock now pins whichever of the two is installed, and the hook gives Folio the Finder icon while the theme is `macos`.
+
 ## [0.1.2] - 2026-12-06
 
 ### Fixed

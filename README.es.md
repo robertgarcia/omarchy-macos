@@ -107,6 +107,7 @@ omarchy theme set macos
 - **Aspecto:** translúcido con desenfoque e iconos WhiteSur. Un punto bajo cada app abierta.
 - **Primer botón:** abre la cuadrícula de apps de Omarchy (el Launchpad).
 - **Apps fijadas:** salen de `dock/pinned` la primera vez. Edita ese archivo antes del primer arranque para que coincida con tus apps; después se fijan o quitan con clic derecho.
+- **Finder:** la primera app fijada es el gestor de archivos: Folio en Omarchy 4.6, Nautilus en 4.5. El dock fija el que esté instalado, así que el botón sigue funcionando cuando la actualización quita Nautilus. Mientras el tema es `macos`, el hook le pone a Folio el icono de Finder con una copia marcada de su entrada en `~/.local/share/applications/folio.desktop`, que se borra al cambiar de tema.
 - **Arranque:** solo se abre al iniciar sesión si el tema es `macos`, y el hook lo abre o lo cierra al cambiar de tema.
 - **Dock de Omarchy:** Omarchy 4.6 trae un dock propio, que aparecería encima de este. El hook lo apaga mientras el tema es `macos` y le devuelve su visibilidad anterior al cambiar de tema.
 - **Monitores:** aparece en la pantalla externa si hay una conectada, y si no, en la del portátil. Si conectas la externa con la sesión ya iniciada, el dock se queda donde estaba hasta que se reinicie.

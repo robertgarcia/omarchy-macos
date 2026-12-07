@@ -16,7 +16,14 @@ icons=WhiteSur-dark
 # Its visibility before this theme turned it off, to give back when leaving.
 omarchy_dock_saved="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy-macos/omarchy-dock-visibility"
 
+# Omarchy 4.6's file manager is Folio, and WhiteSur draws a note pad for the
+# icon named "folio". A marked copy of its desktop entry shows it as Finder.
+finder="${XDG_DATA_HOME:-$HOME/.local/share}/applications/folio.desktop"
+finder_marker="# omarchy-macos: generated, removed when leaving the macos theme"
+finder_icon=file-manager # WhiteSur's Finder
+
 ours() { [[ -f $gtk4/gtk.css && $(head -1 "$gtk4/gtk.css") == "$marker" ]]; }
+ours_finder() { [[ -f $finder && $(head -1 "$finder") == "$finder_marker" ]]; }
 
 # libadwaita (GTK4) ignores gtk-theme and only reads ~/.config/gtk-4.0/gtk.css.
 # WhiteSur ships its GTK4 CSS inside a gresource that only a named theme can
@@ -57,6 +64,12 @@ if [[ $theme == macos ]]; then
   # Omarchy 4.6 sets Adwaita icons for every theme just before this hook runs
   # and no longer reads the theme's icons.theme.
   [[ -d /usr/share/icons/$icons ]] && gsettings set $iface icon-theme $icons
+  # Rewritten on every switch, so it follows updates to Folio's own entry.
+  if [[ -f /usr/share/applications/folio.desktop && -d /usr/share/icons/$icons ]] &&
+    { [[ ! -e $finder ]] || ours_finder; }; then # never replace the user's own entry
+    mkdir -p "${finder%/*}"
+    { printf '%s\n' "$finder_marker"; sed "s/^Icon=.*/Icon=$finder_icon/" /usr/share/applications/folio.desktop; } >"$finder"
+  fi
   [[ -f /usr/lib/omarchy-hyprland-titlebars/titlebars.so ]] && gsettings set $wm button-layout "$buttons"
   dock=~/.config/nwg-dock-hyprland/launch.sh
   if [[ -x $dock ]]; then
@@ -78,6 +91,9 @@ else
   fi
   if ours; then
     rm -rf "$gtk4/gtk.css" "$gtk4/whitesur"
+  fi
+  if ours_finder; then
+    rm -f "$finder"
   fi
   if [[ $(gsettings get $iface cursor-theme) == "'$cursor'" ]]; then
     gsettings set $iface cursor-theme default
