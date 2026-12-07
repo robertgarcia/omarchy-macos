@@ -7,9 +7,11 @@ repo="$(dirname "$(dirname "$(realpath "$0")")")"
 t="$(mktemp -d)"
 trap 'rm -rf "$t"' EXIT
 export HOME="$t/home" OMARCHY_MACOS_BACKUPS="$t/backups"
-unset HYPRLAND_INSTANCE_SIGNATURE
+# A desktop session sets these to the real home; unset, the scripts fall back
+# to the fake $HOME above instead of touching the real one.
+unset HYPRLAND_INSTANCE_SIGNATURE XDG_CONFIG_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_CACHE_HOME
 
-mkdir -p "$t/bin" "$HOME/.config/hypr" "$HOME/.config/omarchy"
+mkdir -p "$t/bin" "$HOME/.config/hypr" "$HOME/.config/omarchy" "$HOME/.local/share/applications"
 echo original >"$HOME/.config/hypr/looknfeel.lua"
 echo '{}' >"$HOME/.config/omarchy/shell.json"
 for cmd in omarchy dconf sudo pkill; do
@@ -27,6 +29,8 @@ before="$(cd "$HOME" && find . -printf '%p %s\n' | sort; cat .config/hypr/looknf
 echo macos >"$HOME/.config/hypr/looknfeel.lua"
 echo 'x' >"$HOME/.config/hypr/macos.lua"
 mkdir -p "$HOME/.config/nwg-dock-hyprland" && echo y >"$HOME/.config/nwg-dock-hyprland/style.css"
+# The hook's Finder entry for Folio lives outside the managed paths.
+printf '%s\n[Desktop Entry]\n' "# omarchy-macos: generated, removed when leaving the macos theme" >"$HOME/.local/share/applications/folio.desktop"
 cp "$repo/packages.txt" "$t/packages.bak"
 echo fake-dock >>"$repo/packages.txt"
 trap 'cp "$t/packages.bak" "$repo/packages.txt"; rm -rf "$t"' EXIT
