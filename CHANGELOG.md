@@ -2,7 +2,7 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.2] - 2026-12-06
 
 ### Fixed
 
@@ -33,5 +33,6 @@ First public release. Tested on Omarchy 4.5.0 with Hyprland 0.56.2.
 - **Layer 5:** an always-visible dock (`nwg-dock-hyprland`) that prefers the external monitor.
 - **Layer 6:** traffic-light buttons on every window, using Omarchy's own `hyprbars` build. Minimized windows come back from the dock.
 
+[0.1.2]: https://github.com/robertgarcia/omarchy-macos/releases/tag/v0.1.2
 [0.1.1]: https://github.com/robertgarcia/omarchy-macos/releases/tag/v0.1.1
 [0.1.0]: https://github.com/robertgarcia/omarchy-macos/releases/tag/v0.1.0
