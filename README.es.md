@@ -7,7 +7,7 @@
 
 Aspecto macOS (modo oscuro) para [Omarchy](https://omarchy.org/) 4.x sobre Hyprland, aplicado por capas y siempre reversible.
 
-![Dos ventanas con botones de semáforo, la barra superior y el dock](docs/capturas/ventanas.webp)
+![Una terminal y Folio con botones de semáforo, la barra superior y el dock](docs/capturas/ventanas.webp)
 
 | Escritorio | Botones de semáforo | Dock |
 |---|---|---|
