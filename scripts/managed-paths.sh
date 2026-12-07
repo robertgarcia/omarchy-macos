@@ -10,6 +10,7 @@ MANAGED_PATHS=(
   .config/nwg-dock-hyprland
   .cache/nwg-dock-pinned
   .local/state/omarchy/current
+  .local/state/omarchy-macos
   .local/share/icons
   .local/share/themes
   .local/share/fonts

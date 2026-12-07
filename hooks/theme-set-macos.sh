@@ -11,6 +11,10 @@ cursor=macOS
 font="Inter 11"
 wm=org.gnome.desktop.wm.preferences
 buttons="appmenu:" # Capa 6: the traffic lights replace GTK's own window buttons
+icons=WhiteSur-dark
+# Omarchy 4.6+ has a dock of its own, which would sit over nwg-dock (Capa 5).
+# Its visibility before this theme turned it off, to give back when leaving.
+omarchy_dock_saved="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy-macos/omarchy-dock-visibility"
 
 ours() { [[ -f $gtk4/gtk.css && $(head -1 "$gtk4/gtk.css") == "$marker" ]]; }
 
@@ -50,11 +54,28 @@ if [[ $theme == macos ]]; then
     hyprctl setcursor $cursor 24 >/dev/null
   fi
   fc-list -q Inter && gsettings set $iface font-name "$font"
+  # Omarchy 4.6 sets Adwaita icons for every theme just before this hook runs
+  # and no longer reads the theme's icons.theme.
+  [[ -d /usr/share/icons/$icons ]] && gsettings set $iface icon-theme $icons
   [[ -f /usr/lib/omarchy-hyprland-titlebars/titlebars.so ]] && gsettings set $wm button-layout "$buttons"
   dock=~/.config/nwg-dock-hyprland/launch.sh
-  [[ -x $dock ]] && setsid -f "$dock" >/dev/null 2>&1
+  if [[ -x $dock ]]; then
+    if command -v omarchy-dock >/dev/null && [[ ! -e $omarchy_dock_saved ]]; then
+      visibility=$(omarchy-dock visibility 2>/dev/null)
+      if [[ -n $visibility && $visibility != off ]]; then
+        mkdir -p "${omarchy_dock_saved%/*}"
+        printf '%s\n' "$visibility" >"$omarchy_dock_saved"
+        omarchy-dock visibility off >/dev/null
+      fi
+    fi
+    setsid -f "$dock" >/dev/null 2>&1
+  fi
 else
   pkill -f '^nwg-dock-hyprland' || true
+  if [[ -f $omarchy_dock_saved ]]; then
+    command -v omarchy-dock >/dev/null && omarchy-dock visibility "$(<"$omarchy_dock_saved")" >/dev/null
+    rm -f "$omarchy_dock_saved"
+  fi
   if ours; then
     rm -rf "$gtk4/gtk.css" "$gtk4/whitesur"
   fi

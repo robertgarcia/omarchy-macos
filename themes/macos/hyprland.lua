@@ -93,33 +93,44 @@ if titlebars_file then
   hl.plugin.load(TITLEBARS)
 end
 
-if hl.plugin.hyprbars then
+local function macos_titlebars()
   local window = [[window = "address:%WINDOW%"]]
   local zoom = "hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"toggle\", " .. window .. " })'"
 
-  hl.config({
-    plugin = {
-      hyprbars = {
-        enabled = true,
-        bar_height = 28,
-        bar_color = "rgb(2c2c2e)",
-        bar_color_inactive = "rgb(232325)",
-        col = { text = "rgb(e5e5e7)" },
-        bar_text_font = "Inter",
-        bar_text_size = 11,
-        bar_text_weight = 600,
-        bar_text_align = "center",
-        bar_buttons_alignment = "left",
-        bar_part_of_window = true,
-        bar_precedence_over_border = true,
-        bar_padding = 12,
-        bar_button_padding = 8,
-        icon_on_hover = true, -- symbols appear only under the pointer, like macOS
-        inactive_button_color = "rgb(48484a)", -- grey dots on unfocused windows
-        on_double_click = zoom,
-      },
-    },
-  })
+  -- Options that newer plugin builds added and Omarchy 4.6 sets for its own
+  -- look; only set when the installed build knows them, or the config errors.
+  local newer = {
+    workspace_tag = "", -- empty: bars on every window, not only floating ones
+    bar_app_icon = false, -- the title, centered, instead of the app icon
+    bar_title_enabled = true,
+    button_rounding = -1, -- round buttons
+  }
+  local options = {
+    enabled = true,
+    bar_height = 28,
+    bar_color = "rgb(2c2c2e)",
+    bar_color_inactive = "rgb(232325)",
+    col = { text = "rgb(e5e5e7)" },
+    bar_text_font = "Inter",
+    bar_text_size = 11,
+    bar_text_weight = 600,
+    bar_text_align = "center",
+    bar_buttons_alignment = "left",
+    bar_part_of_window = true,
+    bar_precedence_over_border = true,
+    bar_padding = 12,
+    bar_button_padding = 8,
+    icon_on_hover = true, -- symbols appear only under the pointer, like macOS
+    inactive_button_color = "rgb(48484a)", -- grey dots on unfocused windows
+    on_double_click = zoom,
+  }
+  for name, value in pairs(newer) do
+    if hl.get_config("plugin.hyprbars." .. name) ~= nil then
+      options[name] = value
+    end
+  end
+
+  hl.config({ plugin = { hyprbars = options } })
 
   -- Left to right: close, minimize, zoom.
   for _, button in ipairs({
@@ -135,6 +146,30 @@ if hl.plugin.hyprbars then
       icon = button.icon,
       action = button.action,
     })
+  end
+end
+
+if hl.plugin.hyprbars then
+  -- Since Omarchy 4.6 its floating-workspace code configures this same plugin
+  -- from default.hypr.toggles, after this file, which would replace the options
+  -- above and add its own four buttons. Run ours after it instead, and drop its
+  -- buttons; its no_bar rules for apps that draw their own frame stay.
+  local ok, modes = pcall(require, "default.hypr.workspace-modes")
+  if ok and type(modes) == "table" and type(modes.apply) == "function" then
+    local apply = modes.apply
+    modes.apply = function(...)
+      local bars = hl.plugin.hyprbars
+      local add_button = bars.add_button
+      bars.add_button = function() end
+      local applied, err = pcall(apply, ...)
+      bars.add_button = add_button
+      macos_titlebars()
+      if not applied then
+        error(err, 0)
+      end
+    end
+  else
+    macos_titlebars()
   end
 
   -- Clicking a minimized window in the dock focuses it, which on its own would only

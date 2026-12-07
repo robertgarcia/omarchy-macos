@@ -2,6 +2,15 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- **Omarchy 4.6:** the theme works again after the update to Omarchy 4.6.0 with Hyprland 0.57.2.
+  - **Layer 6:** the traffic lights are back on every window. Omarchy now configures the titlebar plugin after the theme, only on floating windows and with its own buttons; the theme applies its settings after Omarchy's.
+  - **Layer 4:** the hook sets the WhiteSur icons, since Omarchy no longer reads `icons.theme`.
+  - **Layer 5:** the hook turns off Omarchy's new dock while the theme is `macos`, so it no longer shows up over this one, and restores it when you switch themes.
+
 ## [0.1.1] - 2026-11-07
 
 ### Changed

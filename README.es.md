@@ -29,7 +29,7 @@ Las capas 1, 2, 4, 5 y 6 van con el tema: al cambiar a otro tema de Omarchy se a
 
 ## Requisitos
 
-- Omarchy 4.x con la configuración de Hyprland en Lua. Probado en Omarchy 4.5.0 con Hyprland 0.56.2.
+- Omarchy 4.x con la configuración de Hyprland en Lua. Probado en Omarchy 4.6.0 con Hyprland 0.57.2 (y antes en 4.5.0 con 0.56.2).
 - `yay` para los paquetes de AUR de la capa 4 (Omarchy ya lo trae).
 - Para la capa 6, el paquete `omarchy-hyprland-titlebars`, que forma parte de la instalación base de Omarchy.
 
@@ -90,7 +90,7 @@ ln -s "$PWD/hooks/theme-set-macos.sh" ~/.config/omarchy/hooks/theme-set.d/macos.
 omarchy theme set macos
 ```
 
-- Los iconos `WhiteSur-dark` vienen del `icons.theme` del tema.
+- El hook también pone los iconos `WhiteSur-dark`. Omarchy 4.6 pone los iconos Adwaita en todos los temas y ya no lee el `icons.theme` del tema, que se queda para versiones anteriores.
 - El hook `hooks/theme-set-macos.sh` se ejecuta cada vez que cambias de tema. Con `macos` pone el tema GTK `WhiteSur-Dark`, el cursor `macOS` y la fuente de interfaz `Inter 11`. Con cualquier otro tema quita solo lo que puso él.
 - Las apps libadwaita (GTK4, como Files) ignoran el tema GTK. Por eso el hook extrae el CSS de WhiteSur en `~/.config/gtk-4.0/whitesur/` y crea un `gtk.css` marcado que lo importa. Nunca sobrescribe un `gtk.css` tuyo. Las apps abiertas solo lo ven al reiniciarlas.
 - La fuente de la barra y de las terminales sigue siendo la monoespaciada de Omarchy. Es una sola fuente para las dos cosas, y si fuera proporcional las terminales no alinearían bien.
@@ -108,6 +108,7 @@ omarchy theme set macos
 - **Primer botón:** abre la cuadrícula de apps de Omarchy (el Launchpad).
 - **Apps fijadas:** salen de `dock/pinned` la primera vez. Edita ese archivo antes del primer arranque para que coincida con tus apps; después se fijan o quitan con clic derecho.
 - **Arranque:** solo se abre al iniciar sesión si el tema es `macos`, y el hook lo abre o lo cierra al cambiar de tema.
+- **Dock de Omarchy:** Omarchy 4.6 trae un dock propio, que aparecería encima de este. El hook lo apaga mientras el tema es `macos` y le devuelve su visibilidad anterior al cambiar de tema.
 - **Monitores:** aparece en la pantalla externa si hay una conectada, y si no, en la del portátil. Si conectas la externa con la sesión ya iniciada, el dock se queda donde estaba hasta que se reinicie.
 
 ## Capa 6: botones de semáforo
@@ -116,6 +117,7 @@ No hay que instalar nada. Va dentro del tema, así que se activa con `omarchy th
 
 - **Plugin:** es el `hyprbars` que Omarchy ya trae para sus escritorios flotantes (paquete `omarchy-hyprland-titlebars`). Omarchy lo recompila con cada versión de Hyprland, así que no hay que recompilarlo tras actualizar.
 - **Activación:** el tema lo carga en todas las ventanas, también en las de mosaico. Al cambiar de tema, Hyprland lo descarga.
+- **Omarchy 4.6:** Omarchy ahora configura el mismo plugin para sus ventanas flotantes, después del tema. El tema aplica sus ajustes después de los de Omarchy y quita los botones de Omarchy, pero conserva sus reglas que dejan fuera las apps que dibujan su propio marco, como Chrome.
 - **Barra:** 28 px, con el título centrado en Inter.
 - **Botones:** cerrar, minimizar y ampliar, a la izquierda. Los símbolos solo aparecen al pasar el ratón por encima. Las ventanas sin foco muestran los botones en gris.
 - **Doble clic en la barra:** amplía la ventana, igual que el botón verde.
